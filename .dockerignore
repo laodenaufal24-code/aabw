@@ -1,0 +1,17 @@
+.git
+.env
+.env.hosting
+aabw_backup.sql
+vendor/
+tests/
+Form_Data_CandidateAA_rapi.xlsx
+public/template/pages/
+public/template/sources/
+public/template/dev/
+public/template/node_modules/*
+!public/template/node_modules/bootstrap
+!public/template/node_modules/datatables
+!public/template/node_modules/datatables.net-bs4
+!public/template/node_modules/jquery
+!public/template/node_modules/nicescroll
+!public/template/node_modules/@fortawesome
