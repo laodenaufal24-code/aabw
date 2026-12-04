@@ -23,10 +23,13 @@ class App extends BaseConfig
         parent::__construct();
 
         if (! empty($_SERVER['HTTP_HOST'])) {
-            $isHttps = (! empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            $host = $_SERVER['HTTP_HOST'];
+            $isLocal = str_starts_with($host, 'localhost') || str_starts_with($host, '127.0.0.1');
+            $isHttps = ! $isLocal
+                || (! empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
                 || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
             $scheme = $isHttps ? 'https' : 'http';
-            $this->baseURL = $scheme . '://' . $_SERVER['HTTP_HOST'] . '/';
+            $this->baseURL = $scheme . '://' . $host . '/';
         }
     }
 
